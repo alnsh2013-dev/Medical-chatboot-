@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Chatbot AI - Dr Ali Noori</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0066cc;
+      padding: 15px;
+      color: white;
+      text-align: center;
+      font-size: 24px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    select, button, input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #chat {
+      border: 1px solid #ccc;
+      height: 400px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: #fafafa;
+      margin-bottom: 15px;
+    }
+    .message {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 70%;
+    }
+    .user {
+      background: #ff9800;
+      color: white;
+      margin-left: auto;
+    }
+    .bot {
+      background: #2196f3;
+      color: white;
+      margin-right: auto;
+    }
+    footer {
+      display: flex;
+      gap: 10px;
+    }
+    footer input {
+      flex: 1;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 20px;
+      color: #333;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  Medical AI Chatbot — Dr Ali Noori
+</header>
+
+<div class="container">
+
+  <div class="controls">
+    <select id="language">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="da">Dansk</option>
+    </select>
+
+    <select id="system">
+      <option value="us">American System</option>
+      <option value="uk">British System</option>
+      <option value="dk">Danish System</option>
+    </select>
+
+    <select id="prompts">
+      <option value="">اختيار مرض شائع</option>
+      <option value="hypertension">ارتفاع الضغط</option>
+      <option value="diabetes">السكري</option>
+      <option value="asthma">الربو</option>
+      <option value="obesity">السمنة</option>
+    </select>
+
+    <input type="file" id="fileInput" multiple />
+    <button onclick="searchWeb()">بحث في النت</button>
+  </div>
+
+  <div id="chat"></div>
+
+  <footer>
+    <input id="msg" type="text" placeholder="اكتب رسالتك..." />
+    <button onclick="sendMessage()">إرسال</button>
+    <button onclick="exportPDF()">تصدير PDF</button>
+  </footer>
+
+</div>
+
+<div class="copyright">
+  © All Rights Reserved — Dr Ali Noori
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  const chat = document.getElementById('chat');
+
+  function addMessage(text, sender) {
+    const div = document.createElement('div');
+    div.className = 'message ' + sender;
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function sendMessage() {
+    const msg = document.getElementById('msg').value;
+    if (!msg) return;
+    addMessage(msg, 'user');
+    document.getElementById('msg').value = '';
+
+    setTimeout(() => {
+      addMessage('رد تجريبي على: ' + msg, 'bot');
+    }, 500);
+  }
+
+  function searchWeb() {
+    addMessage('🔎 تم تفعيل البحث في الإنترنت (يحتاج API backend).', 'bot');
+  }
+
+  function exportPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let y = 10;
+    document.querySelectorAll('.message').forEach(m => {
+      doc.text(m.textContent, 10, y);
+      y += 10;
+    });
+    doc.save('chat.pdf');
+  }
+</script>
+
+</body>
+</html>
